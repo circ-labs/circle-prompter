@@ -1,0 +1,239 @@
+/* Shared script editor. The reading display keeps its own theme and typography. */
+#editor-dialog { container-type: inline-size; }
+#editor-dialog .editor-ribbon [hidden], #editor-dialog #versions-open [hidden] { display: none !important; }
+#editor-dialog .editor-compact-header { gap: 8px; }
+
+.editor-ribbon {
+  flex: none;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.editor-ribbon-tabs, #editor-ribbon-panel, .editor-ribbon-group, .ribbon-gallery {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.editor-ribbon-tabs {
+  padding-inline: 8px;
+  background: var(--panel);
+  border-radius: 9px 9px 0 0;
+}
+
+.editor-ribbon-tabs button {
+  min-height: 30px;
+  padding: 3px 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.editor-ribbon-tabs button[aria-selected=true] {
+  border-bottom-color: var(--blue);
+  color: var(--blue);
+  font-weight: 700;
+}
+
+#editor-ribbon-panel {
+  flex-wrap: wrap;
+  min-height: 51px;
+  padding: 4px 7px;
+}
+
+.editor-ribbon-group { flex-wrap: wrap; }
+.editor-ribbon-group + .editor-ribbon-group { padding-inline-start: 5px; border-inline-start: 1px solid var(--border); }
+
+#editor-dialog #editor-format-toolbar {
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+#editor-dialog #editor-format-toolbar :is(button,#format-font-open),
+.editor-ribbon-group > button {
+  height: 30px;
+  min-height: 30px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+#editor-view-size { min-height: 28px; padding: 3px 4px; font-size: 11px; }
+#editor-dialog #editor-format-toolbar #format-font-open { min-width: 108px; }
+#editor-dialog #editor-format-toolbar .format-palette-wrap > button { width: 30px; }
+#editor-dialog #editor-format-toolbar > button { width: 28px; }
+.editor-ribbon-group > button { display: inline-flex; gap: 4px; align-items: center; }
+.editor-ribbon-group > button .menu-icon { width: 15px; height: 15px; }
+#editor-dialog #editor-insert-fallback { margin: 0; color: var(--blue); background: var(--select); }
+#editor-insert-fallback kbd { color: var(--muted); font-size: 10px; white-space: nowrap; }
+
+.ribbon-styles { position: relative; margin-inline-start: auto; }
+.ribbon-styles > summary { display: none; }
+.ribbon-styles > .ribbon-gallery { display: flex; }
+.ribbon-gallery button, #editor-dialog :is(#reading-editor-open,#ribbon-versions) {
+  min-height: 39px;
+  height: auto;
+  padding: 3px 5px;
+  background: var(--panel);
+  text-align: start;
+}
+.ribbon-gallery button:hover, #editor-dialog :is(#reading-editor-open,#ribbon-versions):hover { background: var(--select); }
+
+.ribbon-tile {
+  display: grid;
+  gap: 1px;
+  min-width: 69px;
+  color: var(--text);
+  font-size: 10px;
+  white-space: nowrap;
+}
+.ribbon-tile small { padding: 0; color: var(--muted); background: transparent; font-size: 9px; }
+.ribbon-host { color: var(--blue); }
+.ribbon-mark {
+  border: 1px solid var(--technical-border);
+  border-radius: 3px;
+  padding: 0 3px;
+  color: var(--technical-text);
+  background: var(--technical-background);
+}
+
+.editor-command-group:not([hidden]) { display: grid; gap: 1px; }
+.editor-command-heading {
+  padding: 5px 10px 0;
+  color: #b6c7dd;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.editor-export { position: relative; }
+.editor-export > summary, .ribbon-styles > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.editor-export > summary::-webkit-details-marker, .ribbon-styles > summary::-webkit-details-marker { display: none; }
+.editor-export > summary {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.editor-export > summary:hover, .ribbon-styles > summary:hover { background: var(--select); }
+.editor-export .menu-icon { width: 16px; height: 16px; }
+
+.editor-export-panel, .ribbon-styles[open] > .ribbon-gallery {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-end: 0;
+  z-index: 12;
+  padding: 7px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 8px 20px #111c2c32;
+}
+.editor-export-panel { display: grid; min-width: 182px; gap: 5px; }
+
+#editor-dialog #editor-workspace {
+  min-height: 0;
+  align-items: center;
+  padding: 6px 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+#editor-dialog #editor {
+  width: min(810px, 100%);
+  border-radius: 3px;
+  border-color: var(--border);
+  background: var(--panel);
+  color: var(--text);
+  padding: 18px 26px 18px 48px;
+  font-size: var(--editor-view-size, 20px);
+}
+
+#editor-dialog #editor:empty::before { color: var(--muted); }
+
+#editor .script-run[style*="--editor-script-color"] {
+  color: light-dark(color-mix(in srgb, var(--editor-script-color) 38%, #172437), var(--editor-script-color)) !important;
+}
+#editor .script-emphasized {
+  color: light-dark(color-mix(in srgb, var(--direction-color) 38%, #172437), var(--direction-color)) !important;
+}
+#editor :is(.script-role,.script-cue:not(.script-cue-neutral)) {
+  color: light-dark(color-mix(in srgb, var(--annotation-color) 38%, #172437), var(--annotation-color));
+}
+
+#editor-dialog[data-version-history] #editor-ribbon { display: none; }
+#editor-dialog #versions-open[aria-pressed=true]:has(span:not([hidden])) { width: auto; padding: 4px 7px; font-size: 11px; }
+#editor-dialog #versions-open span:not([hidden]) { display: inline; white-space: nowrap; }
+#versions-picker, .versions-switch { display: none; }
+#versions-panel .versions-text { background: var(--panel); color: var(--text); }
+#versions-panel .version-removed { background: light-dark(#fbe0e6,#a5304559); }
+#versions-panel .version-added { background: light-dark(#d7eee3,#16894d55); }
+#versions-panel .version-legend.removed { color: light-dark(#a02c46,#ff9aae); }
+#versions-panel .version-legend.added { color: light-dark(#087e48,#80ddb2); }
+
+@container (min-width: 920px) {
+  .ribbon-styles[open] > .ribbon-gallery { position: static; padding: 0; border: 0; box-shadow: none; background: transparent; }
+  #editor-dialog #editor-format-toolbar #format-font-open { min-width: 145px; }
+}
+@container (max-width: 919px) {
+  .ribbon-styles > summary {
+    display: block;
+    padding: 4px 7px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .ribbon-styles > summary::after { content: ' ⌄'; }
+  .ribbon-styles:not([open]) > .ribbon-gallery { display: none; }
+  .ribbon-styles[open] > .ribbon-gallery { width: max-content; max-width: 250px; }
+  #editor-insert-fallback kbd { display: none; }
+}
+@container (max-width: 750px) {
+  .ribbon-styles > summary { font-size: 10px; padding-inline: 5px; }
+  #editor-dialog #editor-format-toolbar #format-font-open { min-width: 96px; }
+  .editor-ribbon-group > button { padding-inline: 4px; }
+  .ribbon-gallery .ribbon-tile { min-width: 53px; }
+  #ribbon-marks-tools button { padding-inline: 4px; }
+}
+@media (max-width: 820px), (max-height: 620px) {
+  #versions-panel { padding: 7px; gap: 5px; }
+  #versions-panel .versions-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  #versions-panel .versions-sidebar { display: none; }
+  #versions-picker { display: inline-block; max-width: 160px; min-height: 27px; padding: 3px 5px; margin-inline-start: 4px; font-size: 11px; }
+  #versions-panel .versions-save { flex-basis: 210px; }
+  #versions-panel .versions-save input { padding: 4px; }
+  #versions-panel .versions-foot button { min-height: 29px; padding: 4px 6px; }
+  .direction-status { flex-basis: 130px; }
+}
+@media (max-height: 580px) {
+  body[data-role=operator] #editor-dialog {
+    height: calc(100dvh - 16px);
+    max-height: calc(100dvh - 16px);
+    padding-block: 9px;
+    gap: 5px;
+  }
+}
+@media (max-width: 540px) {
+  .versions-switch { display: flex; gap: 4px; }
+  .versions-switch button { padding: 3px 5px; font-size: 11px; }
+  .versions-columns { grid-template-columns: minmax(0, 1fr); }
+  .versions-columns[data-side=before] > :last-child,
+  .versions-columns[data-side=after] > :first-child { display: none; }
+  #editor-dialog #editor { padding-right: 10px; }
+  #editor-dialog .editor-compact-header h2 { font-size: 13px; white-space: normal; }
+  #editor-dialog .editor-dialog-tools { gap: 3px; }
+  #editor-dialog #storage-status { max-width: 160px; }
+  .editor-ribbon-group + .editor-ribbon-group { padding-inline-start: 0; border: 0; }
+}
