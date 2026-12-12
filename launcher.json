@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "webApps": [
+    {
+      "slug": "prompter",
+      "name": "Circle Prompter — телесуфлёр",
+      "description": "Публичная страница студийного телесуфлёра Circle Prompter для macOS и Windows.",
+      "path": "prompter/",
+      "icon": "assets/icon.png",
+      "cover": "assets/operator.jpg"
+    },
+    {
+      "slug": "editor",
+      "name": "Circle Prompter Text",
+      "description": "Редактор сценариев в браузере. Подготовьте текст и экспортируйте сценарий для оператора телесуфлёра.",
+      "path": "editor/app/",
+      "icon": "editor/app/app-icon.png",
+      "cover": "assets/editor.jpg"
+    }
+  ]
+}
