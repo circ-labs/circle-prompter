@@ -2,15 +2,6 @@
   "schemaVersion": 1,
   "webApps": [
     {
-      "slug": "prompter",
-      "name": "Circle Prompter",
-      "description": "Публичная страница студийного телесуфлёра Circle Prompter для macOS и Windows.",
-      "path": "prompter/",
-      "icon": "assets/icon.png",
-      "cover": "assets/operator.jpg",
-      "desktopProject": "telempromter-soft"
-    },
-    {
       "slug": "editor",
       "name": "Circle Prompter Text",
       "description": "Редактор сценариев в браузере. Подготовьте текст и экспортируйте сценарий для оператора телесуфлёра.",
@@ -18,5 +9,13 @@
       "icon": "editor/app/app-icon.png",
       "cover": "assets/editor.jpg"
     }
-  ]
+  ],
+  "name": "Circle Prompter",
+  "icon": "assets/icon.png",
+  "cover": "assets/operator.jpg",
+  "description": "Студийный телесуфлёр для Mac и Windows. Готовьте сценарии, управляйте экраном суфлёра и прокручивайте текст по голосу диктора.",
+  "install": {
+    "mac": "Teleprompter.app",
+    "win": "Teleprompter.exe"
+  }
 }
