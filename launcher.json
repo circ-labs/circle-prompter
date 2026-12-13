@@ -3,11 +3,12 @@
   "webApps": [
     {
       "slug": "prompter",
-      "name": "Circle Prompter — телесуфлёр",
+      "name": "Circle Prompter",
       "description": "Публичная страница студийного телесуфлёра Circle Prompter для macOS и Windows.",
       "path": "prompter/",
       "icon": "assets/icon.png",
-      "cover": "assets/operator.jpg"
+      "cover": "assets/operator.jpg",
+      "desktopProject": "telempromter-soft"
     },
     {
       "slug": "editor",
